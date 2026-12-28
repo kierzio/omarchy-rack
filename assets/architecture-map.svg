@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Omarchy Rack System Architecture">
+  <defs>
+    <pattern id="archGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#151D28" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="440" rx="12" fill="#0A0D12" stroke="#1F2937" stroke-width="1.5"/>
+  <rect x="12" y="12" width="1176" height="416" rx="8" fill="url(#archGrid)" opacity="0.65"/>
+
+  <!-- Header -->
+  <g font-family="ui-monospace, 'JetBrains Mono', monospace">
+    <text x="36" y="44" font-size="11" letter-spacing="1.8" fill="#64748B">SYSTEM STACK TOPOLOGY</text>
+    <text x="1164" y="44" text-anchor="end" font-size="11" letter-spacing="1.2" fill="#475569">ZERO CLOUD · LOCAL IPC / SHM / BPF / WAYLAND</text>
+    <line x1="36" y1="58" x2="1164" y2="58" stroke="#1E293B" stroke-width="1"/>
+  </g>
+
+  <!-- Row 1: AI, Agents & Continuity (Userland Orchestration) -->
+  <g transform="translate(36, 76)" font-family="ui-monospace, 'JetBrains Mono', monospace">
+    <text x="0" y="14" font-size="10" letter-spacing="1.4" fill="#22D3EE">LAYER 04 · AI ORCHESTRATION, VOICE &amp; LAN MESH</text>
+
+    <!-- swarm-arena -->
+    <g transform="translate(0, 24)">
+      <rect x="0" y="0" width="268" height="72" rx="6" fill="#0F141D" stroke="#233143" stroke-width="1"/>
+      <rect x="0" y="0" width="268" height="2.5" rx="1" fill="#22D3EE"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">swarm-arena</text>
+      <text x="254" y="25" text-anchor="end" font-size="10" fill="#22D3EE">F1 TUI</text>
+      <text x="14" y="44" font-size="10.5" fill="#94A3B8">Parallel git worktrees · bwrap sandbox</text>
+      <text x="14" y="60" font-size="10" fill="#64748B">Claude / Qwen / Ollama / Codex race</text>
+    </g>
+
+    <!-- hivemind -->
+    <g transform="translate(286, 24)">
+      <rect x="0" y="0" width="268" height="72" rx="6" fill="#0F141D" stroke="#233143" stroke-width="1"/>
+      <rect x="0" y="0" width="268" height="2.5" rx="1" fill="#22D3EE"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">hivemind</text>
+      <text x="254" y="25" text-anchor="end" font-size="10" fill="#22D3EE">LAN RPC</text>
+      <text x="14" y="44" font-size="10.5" fill="#94A3B8">CUDA + Metal llama.cpp RPC planner</text>
+      <text x="14" y="60" font-size="10" fill="#64748B">GGUF tensor split · OpenAI proxy</text>
+    </g>
+
+    <!-- phantom -->
+    <g transform="translate(572, 24)">
+      <rect x="0" y="0" width="268" height="72" rx="6" fill="#0F141D" stroke="#233143" stroke-width="1"/>
+      <rect x="0" y="0" width="268" height="2.5" rx="1" fill="#22D3EE"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">phantom</text>
+      <text x="254" y="25" text-anchor="end" font-size="10" fill="#22D3EE">&lt;1ms</text>
+      <text x="14" y="44" font-size="10.5" fill="#94A3B8">Closed-enum voice-to-action router</text>
+      <text x="14" y="60" font-size="10" fill="#64748B">No shell · Hyprland + MPRIS + LLM</text>
+    </g>
+
+    <!-- airbeam -->
+    <g transform="translate(858, 24)">
+      <rect x="0" y="0" width="270" height="72" rx="6" fill="#0F141D" stroke="#233143" stroke-width="1"/>
+      <rect x="0" y="0" width="270" height="2.5" rx="1" fill="#34D399"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">airbeam</text>
+      <text x="256" y="25" text-anchor="end" font-size="10" fill="#34D399">APPLE LAN</text>
+      <text x="14" y="44" font-size="10.5" fill="#94A3B8">RAOP AirPlay · Phone HTTPS webcam</text>
+      <text x="14" y="60" font-size="10" fill="#64748B">XChaCha20-Poly1305 clipboard mesh</text>
+    </g>
+  </g>
+
+  <!-- Vertical interconnect bus -->
+  <g stroke="#243246" stroke-width="1.2" stroke-dasharray="3 3">
+    <line x1="170" y1="172" x2="170" y2="206"/>
+    <line x1="456" y1="172" x2="456" y2="206"/>
+    <line x1="742" y1="172" x2="742" y2="206"/>
+    <line x1="1028" y1="172" x2="1028" y2="206"/>
+  </g>
+
+  <!-- Row 2: Compositor & PipeWire RT Audio -->
+  <g transform="translate(36, 198)" font-family="ui-monospace, 'JetBrains Mono', monospace">
+    <text x="0" y="14" font-size="10" letter-spacing="1.4" fill="#A78BFA">LAYER 03 · WAYLAND COMPOSITOR (HYPRLAND)</text>
+    <text x="572" y="14" font-size="10" letter-spacing="1.4" fill="#F59E0B">LAYER 02 · PIPEWIRE REAL-TIME AUDIO GRAPH (LADSPA)</text>
+
+    <!-- prism-desk -->
+    <g transform="translate(0, 24)">
+      <rect x="0" y="0" width="268" height="72" rx="6" fill="#0F141D" stroke="#2B2645" stroke-width="1"/>
+      <rect x="0" y="0" width="268" height="2.5" rx="1" fill="#A78BFA"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">prism-desk</text>
+      <text x="254" y="25" text-anchor="end" font-size="10" fill="#A78BFA">144 Hz</text>
+      <text x="14" y="44" font-size="10.5" fill="#94A3B8">wgpu Vulkan WGSL layer-shell engine</text>
+      <text x="14" y="60" font-size="10" fill="#64748B">5 shaders · hot reload · audio/AI</text>
+    </g>
+
+    <!-- ghost-display -->
+    <g transform="translate(286, 24)">
+      <rect x="0" y="0" width="268" height="72" rx="6" fill="#0F141D" stroke="#2B2645" stroke-width="1"/>
+      <rect x="0" y="0" width="268" height="2.5" rx="1" fill="#A78BFA"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">ghost-display</text>
+      <text x="254" y="25" text-anchor="end" font-size="10" fill="#A78BFA">SIDECAR</text>
+      <text x="14" y="44" font-size="10.5" fill="#94A3B8">Headless output · NVENC H.264 / JPEG</text>
+      <text x="14" y="60" font-size="10" fill="#64748B">QR pairing · zero-dep touch PWA</text>
+    </g>
+
+    <!-- stemwire -->
+    <g transform="translate(572, 24)">
+      <rect x="0" y="0" width="268" height="72" rx="6" fill="#0F141D" stroke="#3D2E18" stroke-width="1"/>
+      <rect x="0" y="0" width="268" height="2.5" rx="1" fill="#F59E0B"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">stemwire</text>
+      <text x="254" y="25" text-anchor="end" font-size="10" fill="#F59E0B">4-STEM</text>
+      <text x="14" y="44" font-size="10.5" fill="#94A3B8">STFT HPSS LADSPA · 0-alloc RT path</text>
+      <text x="14" y="60" font-size="10" fill="#64748B">TUI mixer · offline ONNX Demucs/MDX</text>
+    </g>
+
+    <!-- sonar-room -->
+    <g transform="translate(858, 24)">
+      <rect x="0" y="0" width="270" height="72" rx="6" fill="#0F141D" stroke="#3D2E18" stroke-width="1"/>
+      <rect x="0" y="0" width="270" height="2.5" rx="1" fill="#F59E0B"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">sonar-room</text>
+      <text x="256" y="25" text-anchor="end" font-size="10" fill="#F59E0B">0-LAT FIR</text>
+      <text x="14" y="44" font-size="10.5" fill="#94A3B8">16,384-tap partitioned FFT convolver</text>
+      <text x="14" y="60" font-size="10" fill="#64748B">Farina sweep · AutoEQ · SHM swap</text>
+    </g>
+  </g>
+
+  <!-- Vertical interconnect bus -->
+  <g stroke="#243246" stroke-width="1.2" stroke-dasharray="3 3">
+    <line x1="312" y1="294" x2="312" y2="328"/>
+    <line x1="886" y1="294" x2="886" y2="328"/>
+  </g>
+
+  <!-- Row 3: Linux Kernel & Btrfs Storage -->
+  <g transform="translate(36, 320)" font-family="ui-monospace, 'JetBrains Mono', monospace">
+    <text x="0" y="14" font-size="10" letter-spacing="1.4" fill="#34D399">LAYER 01 · LINUX KERNEL (SCHED_EXT eBPF) &amp; BTRFS STORAGE</text>
+
+    <!-- kernel-warp -->
+    <g transform="translate(0, 24)">
+      <rect x="0" y="0" width="554" height="70" rx="6" fill="#0D1615" stroke="#1E3A34" stroke-width="1"/>
+      <rect x="0" y="0" width="554" height="2.5" rx="1" fill="#34D399"/>
+      <text x="16" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">kernel-warp</text>
+      <text x="538" y="25" text-anchor="end" font-size="10" fill="#34D399">CO-RE eBPF · LIBBPF</text>
+      <text x="16" y="44" font-size="10.5" fill="#94A3B8">Hybrid P/E-core sched_ext scheduler · DSQ 0 AUDIO_RT → DSQ 1 INTERACTIVE → DSQ 2 BG</text>
+      <text x="16" y="59" font-size="10" fill="#64748B">SMT sibling protection · starvation guards · per-CPU log2 wake-to-run latency TUI</text>
+    </g>
+
+    <!-- timewarp -->
+    <g transform="translate(572, 24)">
+      <rect x="0" y="0" width="556" height="70" rx="6" fill="#0D1615" stroke="#1E3A34" stroke-width="1"/>
+      <rect x="0" y="0" width="556" height="2.5" rx="1" fill="#34D399"/>
+      <text x="16" y="25" font-size="13.5" font-weight="700" fill="#F8FAFC">timewarp</text>
+      <text x="540" y="25" text-anchor="end" font-size="10" fill="#34D399">BTRFS COW · BLAKE3</text>
+      <text x="16" y="44" font-size="10.5" fill="#94A3B8">Ephemeral reflink + bwrap sandboxes · transactional commit · read-only snapshots</text>
+      <text x="16" y="59" font-size="10" fill="#64748B">Parallel BLAKE3 tree diff · pacman pre-transaction ALPM hook · ratatui timeline</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+[package]
+name = "phantom"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/kierzio/phantom"
+description = "Sub-second, 100% local voice-to-action copilot for Hyprland with a strictly typed tool allowlist"
+readme = "README.md"
+keywords = ["voice", "hyprland", "wayland", "local-llm", "automation"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+regex-lite = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "net", "time", "macros", "io-util"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

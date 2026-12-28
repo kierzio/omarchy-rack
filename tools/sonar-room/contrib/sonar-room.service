@@ -1,0 +1,14 @@
+# cp contrib/sonar-room.service ~/.config/systemd/user/
+# systemctl --user daemon-reload && systemctl --user enable --now sonar-room
+[Unit]
+Description=sonar-room device auto-switching
+After=pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+
+[Service]
+ExecStart=%h/.local/bin/sonar-room daemon
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

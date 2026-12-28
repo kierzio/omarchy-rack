@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AirBeam">
+<meta name="theme-color" content="#0b0d12">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<title>AirBeam Camera</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #0b0d12;
+    color: #e8eaf0; font: 16px/1.4 -apple-system, system-ui, sans-serif;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  video { flex: 1; width: 100%; min-height: 0; max-height: 70dvh; object-fit: contain; background: #000; }
+  video.mirror { transform: scaleX(-1); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9aa3b2; }
+  select, button { font: inherit; color: inherit; background: #1a1f2b; border: 1px solid #2c3444;
+    border-radius: 10px; padding: 10px; }
+  button { grid-column: 1 / -1; background: #2f6feb; border: 0; font-weight: 600; padding: 14px; }
+  button.live { background: #c93c3c; }
+  #status { margin: 0; padding: 0 12px 12px; text-align: center; font-size: 13px; color: #9aa3b2; }
+</style>
+</head>
+<body>
+<video id="preview" autoplay playsinline muted></video>
+<form id="controls">
+  <label>Camera
+    <select id="facing">
+      <option value="environment">Rear</option>
+      <option value="user">Front</option>
+    </select>
+  </label>
+  <label>Resolution
+    <select id="size">
+      <option value="640x480">480p</option>
+      <option value="1280x720" selected>720p</option>
+      <option value="1920x1080">1080p</option>
+    </select>
+  </label>
+  <label>Frame rate
+    <select id="fps">
+      <option>15</option>
+      <option selected>30</option>
+    </select>
+  </label>
+  <label>Quality
+    <select id="quality">
+      <option value="0.6">Low</option>
+      <option value="0.75" selected>Medium</option>
+      <option value="0.9">High</option>
+    </select>
+  </label>
+  <button id="toggle" type="submit">Start camera</button>
+</form>
+<p id="status">Ready</p>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const video = $("preview");
+const canvas = document.createElement("canvas");
+
+// The token arrives in the URL fragment so it is never sent when loading the page.
+const fromUrl = new URLSearchParams(location.hash.slice(1)).get("k");
+if (fromUrl) localStorage.setItem("airbeam-key", fromUrl);
+const key = fromUrl || localStorage.getItem("airbeam-key") || "";
+
+let stream = null, socket = null, wakeLock = null;
+let running = false, encoding = false, posting = false, socketFailures = 0;
+let lastFrame = 0, sent = 0, generation = 0;
+
+const status = (text) => { $("status").textContent = text; };
+
+function openSocket() {
+  const scheme = location.protocol === "https:" ? "wss:" : "ws:";
+  const ws = new WebSocket(`${scheme}//${location.host}/ws?k=${encodeURIComponent(key)}`);
+  let opened = false;
+  ws.onopen = () => { opened = true; socketFailures = 0; };
+  ws.onclose = (event) => {
+    if (socket !== ws) return;
+    socket = null;
+    if (event.reason === "replaced") { stop("Another device took over"); return; }
+    if (!opened) socketFailures++;
+    if (running) setTimeout(() => { if (running && !socket) openSocket(); }, 1000);
+  };
+  socket = ws;
+}
+
+// Some iOS versions refuse WebSockets to self-signed hosts even after the page is trusted.
+async function post(blob) {
+  posting = true;
+  try {
+    const reply = await fetch(`/frame?k=${encodeURIComponent(key)}`, {
+      method: "POST", body: blob, headers: { "Content-Type": "image/jpeg" },
+    });
+    if (reply.status === 401) stop("Pairing link expired. Scan the QR code again.");
+    else if (reply.ok) sent++;
+  } catch { status("Connection lost, retrying"); }
+  posting = false;
+}
+
+function capture(now) {
+  if (!running) return;
+  requestAnimationFrame(capture);
+  const interval = 1000 / Number($("fps").value);
+  if (encoding || now - lastFrame < interval - 4 || !video.videoWidth) return;
+  const useSocket = socket && socket.readyState === WebSocket.OPEN;
+  // Drop frames rather than queue them when the network is behind.
+  if (useSocket ? socket.bufferedAmount > 512 * 1024 : (posting || socketFailures < 2)) return;
+  lastFrame = now;
+  encoding = true;
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video, 0, 0);
+  canvas.toBlob((blob) => {
+    encoding = false;
+    if (!blob || !running) return;
+    if (useSocket && socket && socket.readyState === WebSocket.OPEN) { socket.send(blob); sent++; }
+    else if (!useSocket) post(blob);
+  }, "image/jpeg", Number($("quality").value));
+}
+
+async function openCamera() {
+  const mine = ++generation;
+  const [width, height] = $("size").value.split("x").map(Number);
+  // iOS allows one active camera, so release it before asking for another.
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  const next = await navigator.mediaDevices.getUserMedia({
+    audio: false,
+    video: {
+      facingMode: { ideal: $("facing").value },
+      width: { ideal: width }, height: { ideal: height },
+      frameRate: { ideal: Number($("fps").value) },
+    },
+  });
+  if (mine !== generation) { next.getTracks().forEach((t) => t.stop()); return; }
+  stream = next;
+  video.srcObject = stream;
+  video.classList.toggle("mirror", $("facing").value === "user");
+  await video.play();
+}
+
+async function keepAwake() {
+  try { wakeLock = await navigator.wakeLock.request("screen"); } catch { wakeLock = null; }
+}
+
+async function start() {
+  if (!navigator.mediaDevices) { status("Camera access needs HTTPS. Open the https:// link."); return; }
+  if (!key) { status("No pairing key. Scan the QR code shown by airbeam."); return; }
+  try { await openCamera(); }
+  catch (error) { status(`Camera unavailable: ${error.message}`); return; }
+  running = true;
+  sent = 0;
+  socketFailures = 0;
+  openSocket();
+  keepAwake();
+  requestAnimationFrame(capture);
+  $("toggle").textContent = "Stop";
+  $("toggle").classList.add("live");
+  status("Streaming");
+}
+
+function stop(message = "Stopped") {
+  running = false;
+  generation++;
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  stream = null;
+  video.srcObject = null;
+  if (socket) { const ws = socket; socket = null; ws.close(); }
+  if (wakeLock) wakeLock.release().catch(() => {});
+  $("toggle").textContent = "Start camera";
+  $("toggle").classList.remove("live");
+  status(message);
+}
+
+$("controls").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (running) stop(); else start();
+});
+for (const id of ["facing", "size", "fps"]) {
+  $(id).addEventListener("change", () => {
+    if (running) openCamera().catch((error) => stop(`Camera unavailable: ${error.message}`));
+  });
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && running) keepAwake();
+});
+
+let previous = 0;
+setInterval(() => {
+  if (running) {
+    const transport = socket && socket.readyState === WebSocket.OPEN ? "WebSocket" : "HTTPS";
+    status(`Streaming ${video.videoWidth}×${video.videoHeight}, ${sent - previous} fps via ${transport}`);
+  }
+  previous = sent;
+}, 1000);
+</script>
+</body>
+</html>

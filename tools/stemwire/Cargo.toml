@@ -1,0 +1,32 @@
+[package]
+name = "stemwire"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Real-time 4-stem audio separator and mixer inside PipeWire (DSP + ONNX)"
+license = "MIT"
+repository = "https://github.com/kierzio/stemwire"
+
+[lib]
+name = "stemwire_ladspa"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "stemwire"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+hound = "3.5"
+libc = "0.2"
+libloading = "0.9"
+ratatui = "0.30"
+rustfft = "6"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+# Unwinding must stay enabled: the plugin catches panics so they never take down PipeWire.
+panic = "unwind"

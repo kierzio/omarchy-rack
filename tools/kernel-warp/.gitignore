@@ -1,0 +1,5 @@
+/target
+*.o
+vmlinux.h
+*.swp
+*.log

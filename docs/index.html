@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omarchy Rack — Ten Pure-Rust Instruments for Arch, Hyprland &amp; PipeWire</title>
+  <meta name="description" content="Ten zero-cloud, MIT-licensed Rust instruments for Omarchy Linux: 144 Hz WGSL shaders, zero-alloc PipeWire DSP, local AI orchestration, hybrid eBPF scheduling, and Btrfs sandboxes." />
+  <meta property="og:title" content="Omarchy Rack — Ten Pure-Rust Linux Instruments" />
+  <meta property="og:description" content="36,610 lines of Rust, eBPF C, and WGSL. 321 passing tests. 100% MIT open source." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090d' stroke='%2322d3ee' stroke-width='2'/%3E%3Ccircle cx='10' cy='10' r='2.5' fill='%2322d3ee'/%3E%3Cpath d='M8 22 L13 14 L18 19 L24 10' fill='none' stroke='%23f8fafc' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span>OMARCHY RACK</span>
+        <span class="brand-tag">MIT · 10 TOOLS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#lab">Live Lab</a>
+        <a href="#instruments">Instruments</a>
+        <a href="#topology">Topology</a>
+        <a href="#install">Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmdk-trigger" id="openCmdk" aria-label="Open command palette">
+          <span>Quick jump</span>
+          <span class="kbd">/</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/kierzio/omarchy-rack" target="_blank" rel="noopener">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Arch + Hyprland + PipeWire · Pure Rust</span>
+          </div>
+          <h1 class="hero-title">
+            Ten precision instruments for <span class="accent">Omarchy Linux.</span>
+          </h1>
+          <p class="hero-lead">
+            Zero-cloud desktop and systems tools engineered like dedicated studio hardware — from 144&nbsp;Hz WGSL shaders and zero-alloc PipeWire DSP to parallel AI agent races, hybrid eBPF scheduling, and disposable Btrfs sandboxes.
+          </p>
+
+          <div class="install-bar">
+            <code><span class="prompt">$</span>git clone https://github.com/kierzio/omarchy-rack &amp;&amp; cd omarchy-rack &amp;&amp; ./install.sh all</code>
+            <button type="button" class="copy-btn" data-copy="git clone https://github.com/kierzio/omarchy-rack.git && cd omarchy-rack && ./install.sh all">Copy</button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#lab" class="btn btn-primary">Launch Live Lab ↓</a>
+            <a href="#instruments" class="btn">Browse All 10 Tools</a>
+            <a href="https://github.com/kierzio/omarchy-rack/blob/main/LICENSE" target="_blank" rel="noopener" class="btn">MIT License</a>
+          </div>
+
+          <div class="spec-strip" aria-label="Verified repository specifications">
+            <div class="spec-cell">
+              <span class="spec-val">10</span>
+              <span class="spec-lbl">Rust Binaries</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">36,610</span>
+              <span class="spec-lbl">Rust LOC</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">321</span>
+              <span class="spec-lbl">Test Functions</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">0</span>
+              <span class="spec-lbl">Cloud Calls</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Console: prism-desk live shader simulator -->
+        <div class="rack-panel hero-console" aria-label="Interactive prism-desk WGSL shader preview">
+          <div class="console-header">
+            <span class="console-title">
+              <span class="eyebrow-dot" style="color: var(--accent-violet)"></span>
+              <span>UNIT 01 · PRISM-DESK SHADER ENGINE</span>
+            </span>
+            <span class="console-status" id="prismHudMode">audio-aurora · 144 Hz</span>
+          </div>
+
+          <div class="shader-viewport">
+            <canvas id="prismCanvas" width="640" height="400"></canvas>
+            <div class="shader-hud">
+              <span class="shader-hud-pill" id="prismHudSignal">RMS 0.42 · BEAT 0.28</span>
+              <span class="shader-hud-pill" id="prismHudGpu">GPU 54°C · wlr-layer-shell</span>
+            </div>
+          </div>
+
+          <div class="shader-tabs" id="prismShaderTabs" role="tablist" aria-label="prism-desk shaders">
+            <button type="button" class="chip-btn active" data-shader="audio-aurora">audio-aurora</button>
+            <button type="button" class="chip-btn" data-shader="nebula-pulse">nebula-pulse</button>
+            <button type="button" class="chip-btn" data-shader="cyber-grid">cyber-grid</button>
+            <button type="button" class="chip-btn" data-shader="thermal-wave">thermal-wave</button>
+            <button type="button" class="chip-btn" data-shader="minimal-horizon">minimal-horizon</button>
+          </div>
+
+          <div class="console-sliders">
+            <div class="slider-group">
+              <label for="prismRms">Audio RMS <span id="prismRmsVal">42%</span></label>
+              <input type="range" id="prismRms" min="0" max="100" value="42" />
+            </div>
+            <div class="slider-group">
+              <label for="prismBeat">Beat Energy <span id="prismBeatVal">55%</span></label>
+              <input type="range" id="prismBeat" min="0" max="100" value="55" />
+            </div>
+            <div class="slider-group">
+              <label for="prismTemp">GPU Temp <span id="prismTempVal">54°C</span></label>
+              <input type="range" id="prismTemp" min="30" max="90" value="54" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Hardware Lab -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Interactive Hardware Bench</span>
+            </div>
+            <h2 class="section-title">Test-drive four instruments in the browser.</h2>
+            <p class="section-desc">
+              Real DSP filter curves, deterministic voice routing, F1 pit-wall scoring, and 4-stem mixing — modeled directly on the Rust implementations.
+            </p>
+          </div>
+
+          <div class="lab-tabs" role="tablist" aria-label="Interactive demos">
+            <button type="button" class="lab-tab active" data-lab="stemwire" style="--tab-accent: var(--accent-amber)">
+              <span class="lab-tab-dot"></span>stemwire
+            </button>
+            <button type="button" class="lab-tab" data-lab="swarm-arena" style="--tab-accent: var(--accent-cyan)">
+              <span class="lab-tab-dot"></span>swarm-arena
+            </button>
+            <button type="button" class="lab-tab" data-lab="phantom" style="--tab-accent: var(--accent-cyan)">
+              <span class="lab-tab-dot"></span>phantom
+            </button>
+            <button type="button" class="lab-tab" data-lab="sonar-room" style="--tab-accent: var(--accent-amber)">
+              <span class="lab-tab-dot"></span>sonar-room
+            </button>
+          </div>
+        </div>
+
+        <div class="rack-panel lab-stage">
+          <!-- LAB 1: stemwire -->
+          <div class="lab-pane active" id="lab-stemwire">
+            <div class="lab-pane-head">
+              <div>
+                <h3 class="lab-pane-title">stemwire · PipeWire 4-Stem STFT Separator &amp; TUI Mixer</h3>
+                <p class="lab-pane-sub">Move faders, toggle Mute/Solo, or trigger presets — optionally enable the built-in 4-stem Web Audio synth loop to hear each band isolate live.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="stemAudioToggle">▶ Play 4-Stem Synth</button>
+                <button type="button" class="btn btn-sm" id="stemBypassBtn">Bypass: OFF</button>
+              </div>
+            </div>
+
+            <div class="stemwire-grid">
+              <div class="mixer-channels" id="stemChannels"></div>
+
+              <div class="stemwire-side">
+                <div class="scope-box">
+                  <div class="code-block-head" style="margin-bottom:6px;">
+                    <span>POST-FADER STFT SPECTRUM (48 kHz · 2048 FFT)</span>
+                    <span class="mono" style="color:var(--accent-emerald);">0 RT ALLOCS</span>
+                  </div>
+                  <canvas id="stemScope" width="440" height="145"></canvas>
+                </div>
+
+                <div>
+                  <div class="code-block-head">
+                    <span>Presets</span>
+                    <span>Sum-to-unity @ 0 dB</span>
+                  </div>
+                  <div class="preset-row" id="stemPresets">
+                    <button type="button" class="chip-btn active" data-preset="flat">flat</button>
+                    <button type="button" class="chip-btn" data-preset="karaoke">karaoke</button>
+                    <button type="button" class="chip-btn" data-preset="drums-only">drums-only</button>
+                    <button type="button" class="chip-btn" data-preset="bass-isolate">bass-isolate</button>
+                    <button type="button" class="chip-btn" data-preset="acapella">acapella</button>
+                  </div>
+                </div>
+
+                <div class="cli-echo" id="stemCliEcho">$ stemwire preset flat</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 2: swarm-arena -->
+          <div class="lab-pane" id="lab-swarm-arena">
+            <div class="lab-pane-head">
+              <div>
+                <h3 class="lab-pane-title">swarm-arena · F1 Pit Wall Multi-Agent Code-Off</h3>
+                <p class="lab-pane-sub">Races Claude, local Qwen 4, Ollama, and Codex in parallel git worktrees, commits before verify, and grades 0–100 (60 verify + 15 tests + 15 speed + 10 diff).</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="arenaStartBtn">▶ Launch Race</button>
+                <button type="button" class="btn btn-sm" id="arenaResetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="pitwall-screen">
+              <div class="pitwall-topbar">
+                <span><strong style="color:#fff">SWARM-ARENA PIT WALL</strong> · <span id="arenaRunId">20261228-064012-7192</span></span>
+                <span>TASK: <span style="color:var(--accent-cyan)">"Add --json output &amp; streaming flags to status"</span></span>
+                <span>VERIFY: <span style="color:var(--accent-emerald)">cargo test</span> · ⏱ <span id="arenaClock">0.0s</span></span>
+              </div>
+
+              <table class="pitwall-table">
+                <thead>
+                  <tr>
+                    <th>POS</th>
+                    <th>DRIVER</th>
+                    <th>RUNNER</th>
+                    <th>STATE</th>
+                    <th>TIME</th>
+                    <th>VERIFY</th>
+                    <th>DIFF</th>
+                    <th>PTS</th>
+                  </tr>
+                </thead>
+                <tbody id="arenaRows"></tbody>
+              </table>
+
+              <div class="pitwall-log" id="arenaLog">Ready in isolated git worktrees (~/.cache/swarm-arena). Click "Launch Race" to start all 4 agents concurrently.</div>
+            </div>
+          </div>
+
+          <!-- LAB 3: phantom -->
+          <div class="lab-pane" id="lab-phantom">
+            <div class="lab-pane-head">
+              <div>
+                <h3 class="lab-pane-title">phantom · Sub-Millisecond Closed-Enum Voice Router</h3>
+                <p class="lab-pane-sub">Type or pick a multi-clause command. Every action validates against one closed Rust enum — negated or unknown clauses reject the whole utterance (exit 2).</p>
+              </div>
+              <span class="mono" style="font-size:11.5px; color:var(--accent-emerald);">NO SHELL · ALL-OR-NOTHING</span>
+            </div>
+
+            <div class="phantom-input-row">
+              <input type="text" class="phantom-input" id="phantomInput" value="dim the mackies, kill ollama, and pause the music" aria-label="Voice command utterance" />
+              <button type="button" class="btn btn-primary" id="phantomRunBtn">Dry-Run</button>
+            </div>
+
+            <div class="preset-row" id="phantomSamples">
+              <button type="button" class="chip-btn" data-phrase="dim the mackies, kill ollama, and pause the music">dim + kill ollama + pause</button>
+              <button type="button" class="chip-btn" data-phrase="mono check and move firefox to the portrait monitor">mono + move window</button>
+              <button type="button" class="chip-btn" data-phrase="workspace 4, gaming mode, and stay awake">workspace + game mode</button>
+              <button type="button" class="chip-btn" data-phrase="turn volume down by 3 dB and skip track">volume -3 dB + skip</button>
+              <button type="button" class="chip-btn" data-phrase="don't mute the speakers">negation safety test</button>
+              <button type="button" class="chip-btn" data-phrase="run rm -rf / and pause music">shell-injection test</button>
+            </div>
+
+            <div class="phantom-output" id="phantomOutput"></div>
+          </div>
+
+          <!-- LAB 4: sonar-room -->
+          <div class="lab-pane" id="lab-sonar-room">
+            <div class="lab-pane-head">
+              <div>
+                <h3 class="lab-pane-title">sonar-room · Real-Time Partitioned FFT Room &amp; Headphone Calibration</h3>
+                <p class="lab-pane-sub">Live RBJ digital biquad transfer function plotted directly from the real ParametricEQ profiles shipped in <code>tools/sonar-room/profiles/</code>.</p>
+              </div>
+              <button type="button" class="btn btn-sm" id="sonarBypassBtn">Bypass: OFF</button>
+            </div>
+
+            <div class="sonar-grid">
+              <div class="sonar-canvas-wrap">
+                <div class="code-block-head" style="margin-bottom:8px;">
+                  <span>MAGNITUDE RESPONSE (20 Hz – 20 kHz LOG)</span>
+                  <span style="color:var(--accent-amber);">+6.0 dB CEILING · 48 kHz</span>
+                </div>
+                <canvas id="sonarCanvas" width="660" height="270"></canvas>
+              </div>
+
+              <div class="sonar-controls">
+                <div>
+                  <div class="code-block-head"><span>Built-In Profiles</span></div>
+                  <div class="preset-row" id="sonarProfileBtns"></div>
+                </div>
+
+                <div class="slider-group">
+                  <label for="sonarMix">Wet / Dry Mix <span id="sonarMixVal">100%</span></label>
+                  <input type="range" id="sonarMix" min="0" max="100" value="100" />
+                </div>
+
+                <div class="sonar-meta" id="sonarMeta"></div>
+                <div class="cli-echo" id="sonarCliEcho">$ sonar-room profile set sennheiser-hd280pro</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-Instrument Rack -->
+    <section class="section" id="instruments">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>The 10-Instrument Rack</span>
+            </div>
+            <h2 class="section-title">Every binary stands on its own.</h2>
+            <p class="section-desc">
+              Filter by domain or search by protocol, subsystem, or command. Click any faceplate to open its technical specification sheet.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" id="domainFilters" role="tablist" aria-label="Filter tools by domain"></div>
+          <input type="search" class="search-box" id="toolSearch" placeholder="Filter tools, e.g. eBPF, LADSPA, QR..." aria-label="Search tools" />
+        </div>
+
+        <div class="rack-grid" id="rackGrid"></div>
+      </div>
+    </section>
+
+    <!-- System Stack Topology -->
+    <section class="section" id="topology">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>System Stack Topology</span>
+            </div>
+            <h2 class="section-title">How the ten tools layer cleanly onto Linux.</h2>
+            <p class="section-desc">
+              No monolithic daemon. Each instrument attaches cleanly to its native Linux boundary — click any node to inspect its architecture.
+            </p>
+          </div>
+        </div>
+
+        <div class="topo-stack">
+          <div class="topo-layer">
+            <div class="topo-layer-head">
+              <span style="color:var(--accent-cyan);">Layer 04 · Local AI Orchestration, Voice &amp; LAN Mesh</span>
+              <span style="color:var(--text-muted);">git worktrees · llama.cpp RPC · Hyprland IPC · XChaCha20-Poly1305</span>
+            </div>
+            <div class="topo-nodes">
+              <button type="button" class="topo-node" data-inspect="swarm-arena" style="--node-accent:var(--accent-cyan)">
+                <strong>swarm-arena</strong>
+                <span>Parallel worktrees + bwrap + F1 pit wall</span>
+              </button>
+              <button type="button" class="topo-node" data-inspect="hivemind" style="--node-accent:var(--accent-cyan)">
+                <strong>hivemind</strong>
+                <span>Linux CUDA + macOS Metal GGUF split</span>
+              </button>
+              <button type="button" class="topo-node" data-inspect="phantom" style="--node-accent:var(--accent-cyan)">
+                <strong>phantom</strong>
+                <span>&lt;1 ms closed-enum voice router</span>
+              </button>
+              <button type="button" class="topo-node" data-inspect="airbeam" style="--node-accent:var(--accent-emerald)">
+                <strong>airbeam</strong>
+                <span>RAOP AirPlay + HTTPS cam + LAN mesh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="topo-layer">
+            <div class="topo-layer-head">
+              <span style="color:var(--accent-violet);">Layer 03 · Wayland Compositor (Hyprland)</span>
+              <span style="color:var(--text-muted);">wlr-layer-shell · wgpu Vulkan · headless outputs · NVENC</span>
+            </div>
+            <div class="topo-nodes">
+              <button type="button" class="topo-node" data-inspect="prism-desk" style="--node-accent:var(--accent-violet)">
+                <strong>prism-desk</strong>
+                <span>144 Hz WGSL wallpaper engine + hot reload</span>
+              </button>
+              <button type="button" class="topo-node" data-inspect="ghost-display" style="--node-accent:var(--accent-violet)">
+                <strong>ghost-display</strong>
+                <span>Virtual Sidecar monitor + QR touch PWA</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="topo-layer">
+            <div class="topo-layer-head">
+              <span style="color:var(--accent-amber);">Layer 02 · PipeWire Real-Time Audio Graph (LADSPA)</span>
+              <span style="color:var(--text-muted);">libpipewire-module-filter-chain · lock-free /dev/shm · 0 RT allocs</span>
+            </div>
+            <div class="topo-nodes">
+              <button type="button" class="topo-node" data-inspect="stemwire" style="--node-accent:var(--accent-amber)">
+                <strong>stemwire</strong>
+                <span>4-stem STFT HPSS mixer + offline ONNX</span>
+              </button>
+              <button type="button" class="topo-node" data-inspect="sonar-room" style="--node-accent:var(--accent-amber)">
+                <strong>sonar-room</strong>
+                <span>16,384-tap partitioned FFT room/AutoEQ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="topo-layer">
+            <div class="topo-layer-head">
+              <span style="color:var(--accent-emerald);">Layer 01 · Linux Kernel &amp; Btrfs Storage</span>
+              <span style="color:var(--text-muted);">sched_ext CO-RE eBPF · BTF · Btrfs reflink · bubblewrap · BLAKE3</span>
+            </div>
+            <div class="topo-nodes">
+              <button type="button" class="topo-node" data-inspect="kernel-warp" style="--node-accent:var(--accent-emerald)">
+                <strong>kernel-warp</strong>
+                <span>Hybrid P/E-core eBPF scheduler (experimental)</span>
+              </button>
+              <button type="button" class="topo-node" data-inspect="timewarp" style="--node-accent:var(--accent-emerald)">
+                <strong>timewarp</strong>
+                <span>CoW sandboxes, BLAKE3 diff &amp; Btrfs snapshots</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selective Installer Builder -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Selective Installer Builder</span>
+            </div>
+            <h2 class="section-title">Build only the instruments you want.</h2>
+            <p class="section-desc">
+              Pick a preset or toggle individual tools below to generate the exact Arch dependencies and selective install command.
+            </p>
+          </div>
+          <div class="preset-row" id="installerPresets">
+            <button type="button" class="chip-btn active" data-kit="all">Full Suite (10)</button>
+            <button type="button" class="chip-btn" data-kit="ai">Local AI Rig</button>
+            <button type="button" class="chip-btn" data-kit="audio">Audio Studio</button>
+            <button type="button" class="chip-btn" data-kit="desktop">Hyprland Essentials</button>
+          </div>
+        </div>
+
+        <div class="installer-grid">
+          <div class="rack-panel" style="padding:22px;">
+            <div class="code-block-head" style="margin-bottom:14px;">
+              <span>Select Instruments</span>
+              <span id="installerCount" style="color:var(--accent-cyan);">10 selected</span>
+            </div>
+            <div class="installer-checklist" id="installerChecklist"></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="code-block">
+              <div class="code-block-head">
+                <span>1 · Arch / Omarchy Packages</span>
+                <button type="button" class="copy-btn" id="copyPacmanBtn">Copy</button>
+              </div>
+              <pre style="margin:0; white-space:pre-wrap;" id="pacmanOutput"></pre>
+            </div>
+
+            <div class="code-block">
+              <div class="code-block-head">
+                <span>2 · Clone &amp; Selective Release Build</span>
+                <button type="button" class="copy-btn" id="copyInstallBtn">Copy</button>
+              </div>
+              <pre style="margin:0; white-space:pre-wrap;" id="installOutput"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Guarantees -->
+    <section class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Engineering Principles</span>
+            </div>
+            <h2 class="section-title">Built for daily trust, documented without hype.</h2>
+          </div>
+        </div>
+
+        <div class="guarantees-grid">
+          <div class="guarantee-card">
+            <h3>Zero-Alloc Audio RT Paths</h3>
+            <p>Both <code>stemwire</code> and <code>sonar-room</code> enforce zero heap allocations in LADSPA <code>run()</code> using custom counting-allocator ABI tests and lock-free <code>/dev/shm</code>.</p>
+          </div>
+          <div class="guarantee-card">
+            <h3>Closed Action Boundaries</h3>
+            <p><code>phantom</code> compiles down to one closed enum with bounded parameters and negation refusal. <code>swarm-arena</code> isolates HTTP agents inside networkless <code>bubblewrap</code>.</p>
+          </div>
+          <div class="guarantee-card">
+            <h3>Non-Destructive Defaults</h3>
+            <p><code>timewarp</code> prints rollback commands instead of executing them blindly. <code>ghost-display</code> cleans up headless monitors automatically via RAII guards.</p>
+          </div>
+          <div class="guarantee-card">
+            <h3>Honest Status &amp; MIT Open</h3>
+            <p><code>kernel-warp</code> is explicitly marked experimental (verified up to attach on Linux 7.3) and <code>airbeam</code> documents its RAOP AirPlay 1 limits clearly. Everything is MIT licensed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>OMARCHY RACK · MIT License · Copyright &copy; 2026 Kieran Hartley</div>
+      <div class="footer-links">
+        <a href="https://github.com/kierzio/omarchy-rack" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/kierzio/omarchy-rack/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+        <a href="https://github.com/kierzio/omarchy-rack/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://omarchy.org" target="_blank" rel="noopener">Omarchy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Instrument Specification Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="specDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <div class="mono" style="font-size:11px; color:var(--text-muted);" id="drawerSubtitle">UNIT 01 · DISPLAY &amp; SHADERS</div>
+        <h3 class="mono" style="margin:2px 0 0; font-size:20px;" id="drawerTitle">prism-desk</h3>
+      </div>
+      <button type="button" class="btn btn-sm" id="closeDrawer">Esc ✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Keyboard Command Palette -->
+  <div class="cmdk-backdrop" id="cmdkBackdrop" aria-hidden="true">
+    <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Quick command palette">
+      <input type="text" class="cmdk-input" id="cmdkInput" placeholder="Jump to any instrument or live demo..." autocomplete="off" />
+      <div class="cmdk-results" id="cmdkResults"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

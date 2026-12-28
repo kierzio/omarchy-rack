@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Omarchy Rack — Ten pure-Rust instruments for Arch, Hyprland, PipeWire, and local AI">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#18202C" stroke-width="0.75"/>
+    </pattern>
+    <linearGradient id="panelBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0E14"/>
+      <stop offset="55%" stop-color="#0E131B"/>
+      <stop offset="100%" stop-color="#090C11"/>
+    </linearGradient>
+    <linearGradient id="accentRule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer chassis -->
+  <rect x="0" y="0" width="1200" height="340" rx="14" fill="url(#panelBg)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="13.25" fill="none" stroke="#1F2937" stroke-width="1.5"/>
+
+  <!-- Subtle precision grid -->
+  <rect x="16" y="16" width="1168" height="308" rx="8" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Inner hairline frame -->
+  <rect x="16" y="16" width="1168" height="308" rx="8" fill="none" stroke="#1C2533" stroke-width="1"/>
+
+  <!-- Corner fiducials -->
+  <g stroke="#334155" stroke-width="1.2">
+    <path d="M 28 34 h 10 M 33 29 v 10"/>
+    <path d="M 1162 34 h 10 M 1167 29 v 10"/>
+    <path d="M 28 306 h 10 M 33 301 v 10"/>
+    <path d="M 1162 306 h 10 M 1167 301 v 10"/>
+  </g>
+
+  <!-- Top telemetry bar -->
+  <g font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11.5" letter-spacing="1.2">
+    <circle cx="58" cy="48" r="3.5" fill="#22D3EE"/>
+    <text x="70" y="52" fill="#94A3B8">OMARCHY / ARCH + HYPRLAND</text>
+
+    <rect x="330" y="38" width="1" height="18" fill="#1F2937"/>
+    <circle cx="348" cy="48" r="3.5" fill="#34D399"/>
+    <text x="360" y="52" fill="#CBD5E1">10 RUST INSTRUMENTS</text>
+
+    <rect x="546" y="38" width="1" height="18" fill="#1F2937"/>
+    <circle cx="564" cy="48" r="3.5" fill="#F59E0B"/>
+    <text x="576" y="52" fill="#CBD5E1">321 TEST FUNCTIONS</text>
+
+    <text x="1142" y="52" text-anchor="end" fill="#64748B">MIT LICENSE · REV 2026.12</text>
+  </g>
+
+  <line x1="48" y1="72" x2="1152" y2="72" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Main wordmark & deck -->
+  <text x="48" y="142"
+        font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="56" font-weight="700" letter-spacing="-1.6" fill="#F8FAFC">OMARCHY RACK</text>
+
+  <rect x="48" y="158" width="540" height="2" fill="url(#accentRule)"/>
+
+  <text x="48" y="186"
+        font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="16.5" font-weight="400" fill="#94A3B8">
+    Ten zero-cloud, pure-Rust desktop &amp; systems instruments built for
+  </text>
+  <text x="48" y="210"
+        font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="16.5" font-weight="400" fill="#CBD5E1">
+    Arch Linux, Hyprland, PipeWire, Btrfs, and local AI orchestration.
+  </text>
+
+  <!-- Right-side precision hardware meter / waveform panel -->
+  <g transform="translate(836, 92)">
+    <rect x="0" y="0" width="316" height="122" rx="6" fill="#070A0F" stroke="#1E293B" stroke-width="1"/>
+    <text x="14" y="21" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" letter-spacing="1.4" fill="#64748B">SIGNAL / TELEMETRY MONITOR</text>
+    <circle cx="298" cy="17" r="3" fill="#34D399"/>
+
+    <!-- Scope grid lines -->
+    <line x1="14" y1="42" x2="302" y2="42" stroke="#131B26" stroke-width="1"/>
+    <line x1="14" y1="68" x2="302" y2="68" stroke="#131B26" stroke-width="1"/>
+    <line x1="14" y1="94" x2="302" y2="94" stroke="#131B26" stroke-width="1"/>
+
+    <!-- Crisp DSP/shader waveform -->
+    <path d="M 14 68 C 32 68, 38 36, 54 36 C 70 36, 76 92, 92 92 C 108 92, 118 44, 134 44 C 150 44, 158 84, 174 84 C 190 84, 198 32, 214 32 C 230 32, 240 88, 256 88 C 270 88, 282 54, 302 68"
+          fill="none" stroke="url(#waveStroke)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 68 C 36 68, 44 52, 62 52 C 80 52, 88 80, 108 80 C 128 80, 142 54, 162 54 C 182 54, 196 76, 218 76 C 240 76, 260 56, 302 68"
+          fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+
+    <!-- Bottom readout ticks -->
+    <g font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="9.5" fill="#64748B">
+      <text x="14" y="112">DSP 0-ALLOC</text>
+      <text x="112" y="112" fill="#22D3EE">144 Hz WGSL</text>
+      <text x="218" y="112" fill="#F59E0B">&lt;1ms VOICE</text>
+    </g>
+  </g>
+
+  <!-- 4 Domain specification modules along bottom -->
+  <g transform="translate(48, 236)" font-family="ui-monospace, 'JetBrains Mono', monospace">
+    <!-- Module 1 -->
+    <rect x="0" y="0" width="264" height="62" rx="5" fill="#0D121A" stroke="#1E293B" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="62" rx="1.5" fill="#22D3EE"/>
+    <text x="16" y="22" font-size="10.5" letter-spacing="1.2" fill="#22D3EE">01 · AI &amp; AGENTS</text>
+    <text x="16" y="44" font-size="11.5" fill="#CBD5E1">swarm-arena · hivemind · phantom</text>
+
+    <!-- Module 2 -->
+    <g transform="translate(280, 0)">
+      <rect x="0" y="0" width="264" height="62" rx="5" fill="#0D121A" stroke="#1E293B" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="62" rx="1.5" fill="#F59E0B"/>
+      <text x="16" y="22" font-size="10.5" letter-spacing="1.2" fill="#F59E0B">02 · AUDIO &amp; PIPEWIRE DSP</text>
+      <text x="16" y="44" font-size="11.5" fill="#CBD5E1">stemwire · sonar-room</text>
+    </g>
+
+    <!-- Module 3 -->
+    <g transform="translate(560, 0)">
+      <rect x="0" y="0" width="264" height="62" rx="5" fill="#0D121A" stroke="#1E293B" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="62" rx="1.5" fill="#A78BFA"/>
+      <text x="16" y="22" font-size="10.5" letter-spacing="1.2" fill="#A78BFA">03 · DISPLAY &amp; SHADERS</text>
+      <text x="16" y="44" font-size="11.5" fill="#CBD5E1">prism-desk · ghost-display</text>
+    </g>
+
+    <!-- Module 4 -->
+    <g transform="translate(840, 0)">
+      <rect x="0" y="0" width="264" height="62" rx="5" fill="#0D121A" stroke="#1E293B" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="62" rx="1.5" fill="#34D399"/>
+      <text x="16" y="22" font-size="10.5" letter-spacing="1.2" fill="#34D399">04 · KERNEL &amp; CONTINUITY</text>
+      <text x="16" y="44" font-size="11.5" fill="#CBD5E1">kernel-warp · timewarp · airbeam</text>
+    </g>
+  </g>
+</svg>

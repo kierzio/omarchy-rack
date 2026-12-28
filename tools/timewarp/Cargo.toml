@@ -1,0 +1,27 @@
+[package]
+name = "timewarp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Btrfs time machine and ephemeral copy-on-write sandboxes"
+license = "MIT"
+repository = "https://github.com/kierzio/timewarp"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1.0.105"
+blake3 = "1.8.9"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "serde"] }
+clap = { version = "4.6.10", features = ["derive"] }
+libc = "0.2.191"
+ratatui = "0.30.2"
+rayon = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+signal-hook = "0.4.6"
+similar = "3.3.0"
+walkdir = "3.1.1"
+
+[dev-dependencies]
+serde_json = "1.0.157"
+tempfile = "3.27.0"

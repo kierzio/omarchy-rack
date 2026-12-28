@@ -1,0 +1,24 @@
+# Rust build outputs
+target/
+**/target/
+
+# OS & editor clutter
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Scratch & temporary files
+$-*.md
+*.tmp
+*.log
+*.ppm
+
+# Secrets & local configs
+.env
+.env.*
+*.pem
+*.key
+pairing.key

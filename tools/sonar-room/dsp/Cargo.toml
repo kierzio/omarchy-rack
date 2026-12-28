@@ -1,0 +1,15 @@
+[package]
+name = "sonar-room-dsp"
+description = "Real-time partitioned convolver, shared-memory control block and LADSPA plugin for sonar-room"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "sonar_room_ladspa"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+libc = "0.2"
+rustfft = "6.4"

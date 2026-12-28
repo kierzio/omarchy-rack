@@ -1,0 +1,29 @@
+[package]
+name = "swarm-arena"
+version = "0.1.0"
+edition = "2024"
+description = "Race AI coding agents in parallel git worktrees, judge them, merge the winner"
+license = "MIT"
+repository = "https://github.com/kierzio/swarm-arena"
+readme = "README.md"
+rust-version = "1.90"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+libc = "0.2"
+ratatui = "0.30"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time", "signal", "net"] }
+toml = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

@@ -1,0 +1,39 @@
+name: Rust CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.tool }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tool:
+          - prism-desk
+          - ghost-display
+          - stemwire
+          - sonar-room
+          - swarm-arena
+          - hivemind
+          - phantom
+          - timewarp
+          - airbeam
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Install Linux system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwayland-dev pkg-config ffmpeg bubblewrap
+      - name: Cargo test
+        working-directory: tools/${{ matrix.tool }}
+        run: CARGO_BUILD_JOBS=4 cargo test
+      - name: Cargo clippy
+        working-directory: tools/${{ matrix.tool }}
+        run: CARGO_BUILD_JOBS=4 cargo clippy --all-targets

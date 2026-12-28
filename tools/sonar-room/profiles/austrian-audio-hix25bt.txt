@@ -1,0 +1,5 @@
+# ESTIMATE - not a measurement. Deliberately gentle: slightly less low-mid and
+# a little more air for a closed-back described as midrange-forward.
+Filter 1: ON LSC Fc 105 Hz Gain -1.0 dB Q 0.70
+Filter 2: ON PK Fc 700 Hz Gain -1.5 dB Q 0.80
+Filter 3: ON HSC Fc 9000 Hz Gain 1.5 dB Q 0.70

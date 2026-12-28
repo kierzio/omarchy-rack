@@ -1,0 +1,32 @@
+[package]
+name = "prism-desk"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/kierzio/prism-desk"
+description = "Audio/AI-reactive WGSL Wayland wallpaper engine with Alienware AW-ELC ambilight"
+rust-version = "1.92"
+
+[dependencies]
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+log = "0.4"
+env_logger = "0.11"
+naga = { version = "31", features = ["wgsl-in"] }
+notify = "9"
+pollster = "0.4"
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+signal-hook = "0.3"
+smithay-client-toolkit = { version = "0.21", default-features = false }
+wayland-client = { version = "0.31", features = ["system"] }
+wayland-protocols = { version = "0.32", features = ["client"] }
+wgpu = { version = "31", default-features = false, features = ["std", "vulkan", "wgsl"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
